@@ -1,4 +1,4 @@
-window.addEventListener('DOMContentLoaded', function () {
+function initFramecheck() {
 
     var videos = document.getElementsByTagName("video");
     if (videos.length < 2) return;
@@ -37,4 +37,10 @@ window.addEventListener('DOMContentLoaded', function () {
     if (btn_24_72) btn_24_72.onclick = function() { setPlaybackRate(video24, 3.0); };
     if (btn_24_96) btn_24_96.onclick = function() { setPlaybackRate(video24, 4.0); };
     if (btn_24_144) btn_24_144.onclick = function() { setPlaybackRate(video24, 6.0); };
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFramecheck);
+} else {
+    initFramecheck();
+}
